@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Doce Jabuticaba: catálogo</title>
+<meta name="claude:search" content="Catálogo online de demonstração de uma doceria fictícia. A pessoa escolhe os doces, vê o total e envia o pedido pelo WhatsApp. Cardápio digital em tons de jabuticaba.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf6fb;--ink:#2a1030;--soft:#6d5573;--brand:#4b1452;--on:#fff;--line:#e3d3e6;--hi:#f2b705;box-sizing:border-box;color-scheme:light;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1b0c20;--ink:#f6eaf8;--soft:#c2a9c8;--brand:#e5b3ee;--on:#2a1030;--line:#43294a;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#1b0c20;--ink:#f6eaf8;--soft:#c2a9c8;--brand:#e5b3ee;--on:#2a1030;--line:#43294a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Figtree,system-ui,sans-serif}
+main{max-width:34rem;margin:auto;padding:1.25rem 1rem 8rem}
+h1,h2{font-family:Fraunces,Georgia,serif;color:var(--brand);margin:0}
+h1{font-size:2.8rem;line-height:1}
+h2{font-size:1.4rem;margin:2rem 0 .25rem}
+p{margin:.35rem 0;color:var(--soft)}
+.item{display:grid;grid-template-columns:3.5rem 1fr auto;gap:.75rem;align-items:center;padding:.85rem 0;border-bottom:1px solid var(--line)}
+.pic{width:3.5rem;height:3.5rem;border-radius:.5rem;background:var(--brand);color:var(--on);display:grid;place-items:center;font:700 1.5rem Fraunces,Georgia,serif}
+header{background:#3a0f42;color:#fff;padding:2.5rem 1rem 2rem;text-align:center}
+header h1{color:#fff;font-size:2.4rem}header p{color:#e8d5ec}
+header::after{content:"";display:block;width:3rem;height:3px;background:var(--hi);margin:1rem auto 0}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:2;display:flex;justify-content:center;gap:1.75rem;padding:.9rem;background:var(--bg);border-bottom:1px solid var(--line)}
+nav a{color:var(--brand);font-weight:600;text-decoration:none}
+h2{scroll-margin-top:4rem}
+.item b{display:block}.item small{color:var(--soft);display:block}
+.qtd{display:flex;align-items:center;gap:.5rem}
+button{font:inherit;width:2.25rem;height:2.25rem;border-radius:50%;border:1px solid var(--brand);background:none;color:var(--brand);cursor:pointer}
+button.mais{background:var(--brand);color:var(--on)}
+input{font:inherit;width:100%;padding:.7rem;margin-top:.5rem;border:1px solid var(--line);border-radius:.5rem;background:none;color:var(--ink)}
+footer{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:.75rem 1rem calc(.75rem + env(safe-area-inset-bottom,0px))}
+#enviar{display:block;max-width:32rem;margin:auto;padding:.9rem;border-radius:2rem;background:var(--hi);color:#2a1030;text-align:center;font-weight:600;text-decoration:none}
+</style>
+</head>
+<body>
+<header>
+<h1>Doce Jabuticaba</h1>
+<p>Confeitaria artesanal sob encomenda</p>
+<p>Terça a sábado, das 9h às 18h</p>
+</header>
+<nav><a href="#Docinhos">Docinhos</a><a href="#Bolos">Bolos</a><a href="#Potes">Potes</a></nav>
+<main>
+<div id="lista"></div>
+<h2>Como pedir</h2>
+<p>Escolha os doces, informe a data de retirada e envie pelo WhatsApp. A loja confirma a disponibilidade e o pagamento na conversa.</p>
+<h2>Seus dados</h2>
+<input id="nome" placeholder="Seu nome" aria-label="Seu nome">
+<input id="obs" placeholder="Data de retirada ou observação" aria-label="Data de retirada ou observação">
+<p><small>Loja de demonstração, com produtos e preços fictícios.</small></p>
+</main>
+<footer><a id="enviar" target="_blank" rel="noopener"></a></footer>
+<script>
+// Troque pelo número da loja: 55 + DDD + número. Vazio = o WhatsApp pede o contato.
+const TELEFONE = "";
+const produtos = [
+ ["Docinhos","🍫","Brigadeiro","Caixa com 12",30],
+ ["Docinhos","🥥","Beijinho","Caixa com 12",30],
+ ["Bolos","🍰","Bolo de cenoura","Cobertura de chocolate, 1 kg",55],
+ ["Bolos","🎂","Bolo de festa","Ninho com morango, 1,5 kg",120],
+ ["Potes","🍮","Pudim","Pote individual",10],
+ ["Potes","🍋","Mousse de limão","Pote individual",9]
+];
+const qtd = produtos.map(()=>0);
+const reais = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+let cat = "";
+produtos.forEach(([c,e,n,d,p],i)=>{
+  if(c!==cat){cat=c;lista.insertAdjacentHTML("beforeend",`<h2 id="${c}">${c}</h2>`)}
+  lista.insertAdjacentHTML("beforeend",`<div class="item"><span class="pic" aria-hidden="true">${n[0]}</span><div><b>${n}</b><small>${d}</small>${reais(p)}</div><div class="qtd"><button data-i="${i}" data-d="-1" aria-label="Tirar ${n}">−</button><span id="q${i}">0</span><button class="mais" data-i="${i}" data-d="1" aria-label="Adicionar ${n}">+</button></div></div>`);
+});
+function atualizar(){
+  let total=0, linhas=[];
+  produtos.forEach((p,i)=>{if(qtd[i]){total+=qtd[i]*p[4];linhas.push(`${qtd[i]}x ${p[2]} (${reais(qtd[i]*p[4])})`)}});
+  const msg=["Olá! Quero fazer um pedido:",...linhas,"Total: "+reais(total),nome.value&&"Nome: "+nome.value,obs.value&&"Obs.: "+obs.value].filter(Boolean).join("\n");
+  enviar.textContent=total?`Enviar pedido no WhatsApp: ${reais(total)}`:"Escolha um doce para começar";
+  if(total) enviar.href=`https://wa.me/${TELEFONE}?text=${encodeURIComponent(msg)}`; else enviar.removeAttribute("href");
+}
+lista.onclick=e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.i;qtd[i]=Math.max(0,qtd[i]+ +b.dataset.d);document.getElementById("q"+i).textContent=qtd[i];atualizar()};
+nome.oninput=obs.oninput=atualizar;
+atualizar();
+</script>
+</body>
+</html>
